@@ -17,7 +17,10 @@ noncomputable def tierzSectorMap (p N R : ℕ) :
     ExteriorAlgebra.exteriorPower ℂ R (TierzModes N) →ₗ[ℂ] TierzFock N where
   toFun z := tierzSupercharge p N * (z : TierzFock N)
   map_add' a b := mul_add _ (a : TierzFock N) (b : TierzFock N)
-  map_smul' c a := mul_smul_comm _ c (a : TierzFock N)
+  map_smul' c a := by
+    change tierzSupercharge p N * (c • (a : TierzFock N)) =
+      c • (tierzSupercharge p N * (a : TierzFock N))
+    rw [mul_smul_comm]
 
 /-- The polynomial of sector ranks from Eq. (62). -/
 noncomputable def tierzRankPolynomial (p N : ℕ) : Polynomial ℤ :=

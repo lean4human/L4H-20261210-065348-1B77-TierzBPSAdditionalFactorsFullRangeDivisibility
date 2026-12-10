@@ -33,3 +33,20 @@ The portal freezes the statement below and registers the exact [Lean target](../
     R_{p,N}(x)=\sum_{R=0}^{N^2}\operatorname{rank}_{\mathbb C}(Q_R)x^R,\qquad
     Z_{\mathrm{BPS}}^{(p,N)}(x)=(1+x)^{N^2}-(1+x^p)R_{p,N}(x).
     $$
+
+## Source attribution
+
+Authors: Miguel Tierz
+
+Location: arXiv:2604.27164v2. Section 5, p. 24, Conjecture 1, Eq. (58), and Section 6.3, p. 29, opening paragraph.
+
+Miguel Tierz proves divisibility by $(1+x)^2$ for all $N\ge 2$ and odd $p\ge 3$, and by $(1+x)^3$ when $N$ is odd, in Corollary 3. Theorem 3 gives the rank-polynomial identity and an equivalent criterion for Eq. (58).
+
+Previous manuscript commit: `8b0f94d4fee0d9eadad4537ca4fc683c3b52e813`
+
+## 中文题面
+
+对每个矩阵阶数 $N\ge 1$ 和每个满足 $5\le p\le 2N-1$ 的奇数 $p$，完整 BPS 生成多项式在 $\mathbb Z[x]$ 中是否满足
+$$
+(1+x)^N \mid Z_{\mathrm{BPS}}^{(p,N)}(x)?
+$$
