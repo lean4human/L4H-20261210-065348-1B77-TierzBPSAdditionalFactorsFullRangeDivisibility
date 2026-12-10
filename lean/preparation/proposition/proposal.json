@@ -1,0 +1,111 @@
+{
+  "clauses": [
+    {
+      "excerpt": "For every matrix size $N\\ge 1$ and every odd integer $p$ with $5\\le p\\le 2N-1$",
+      "id": "admissible-parameters",
+      "lean_fragment": "∀ (p N : ℕ), Odd p → 5 ≤ p → p ≤ 2 * N - 1 →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Let $W=\\operatorname{Mat}_N(\\mathbb C)$ with matrix units $E_{ij}$, and let $V_R=\\Lambda^R W$ be the sector of fermion number $R$ in the full exterior algebra $\\Lambda^\\bullet W$. Take $V_R=0$ outside $0\\le R\\le N^2$.",
+      "id": "full-exterior-sectors",
+      "lean_fragment": "abbrev TierzModes (N : ℕ) := Matrix (Fin N) (Fin N) ℂ\nabbrev TierzFock (N : ℕ) := ExteriorAlgebra ℂ (TierzModes N)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Let $\\Psi_{ij}=\\iota(E_{ij})$, where $\\iota$ is the degree-one inclusion. The supercharge $Q_p=\\operatorname{Tr}(\\Psi^p)$ uses the exterior product in its matrix power and acts by left exterior multiplication.",
+      "id": "supercharge",
+      "lean_fragment": "noncomputable def tierzCreatorMatrix (N : ℕ) : Matrix (Fin N) (Fin N) (TierzFock N) :=\n  fun i j => ExteriorAlgebra.ι ℂ (Matrix.single i j 1)\n\n/-- The supercharge element of Eq. (1). -/\nnoncomputable def tierzSupercharge (p N : ℕ) : TierzFock N :=\n  Matrix.trace (tierzCreatorMatrix N ^ p)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Write $Q_R\\colon V_R\\to V_{R+p}$ for this action in degree $R$.",
+      "id": "degree-shifting-map",
+      "lean_fragment": "noncomputable def tierzSectorMap (p N R : ℕ) :\n    ExteriorAlgebra.exteriorPower ℂ R (TierzModes N) →ₗ[ℂ] TierzFock N where\n  toFun z := tierzSupercharge p N * (z : TierzFock N)\n  map_add' a b := mul_add _ (a : TierzFock N) (b : TierzFock N)\n  map_smul' c a := mul_smul_comm _ c (a : TierzFock N)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Since $p$ is odd, $Q_p^2=0$. The degree-$R$ BPS multiplicity is $h_R=\\dim_{\\mathbb C}(\\ker Q_R/\\operatorname{im} Q_{R-p})$, and\n$$\nZ_{\\mathrm{BPS}}^{(p,N)}(x)=\\sum_{R=0}^{N^2}h_R x^R.\n$$\nThe Lean target defines the BPS polynomial using the sector ranks and Theorem 3, Eq. (63).",
+      "id": "bps-cohomology-series",
+      "lean_fragment": "(1 + Polynomial.X) ^ (N ^ 2) - (1 + Polynomial.X ^ p) * tierzRankPolynomial p N",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "R_{p,N}(x)=\\sum_{R=0}^{N^2}\\operatorname{rank}_{\\mathbb C}(Q_R)x^R,\\qquad\nZ_{\\mathrm{BPS}}^{(p,N)}(x)=(1+x)^{N^2}-(1+x^p)R_{p,N}(x).",
+      "id": "sector-rank-polynomial",
+      "lean_fragment": "noncomputable def tierzRankPolynomial (p N : ℕ) : Polynomial ℤ :=\n  (Finset.range (N ^ 2 + 1)).sum fun R =>\n    Polynomial.monomial R\n      (Module.finrank ℂ (LinearMap.range (tierzSectorMap p N R)) : ℤ)\n\n/-- The BPS polynomial in the rank-polynomial form of Eq. (63). -/\nnoncomputable def tierzBPSPolynomial (p N : ℕ) : Polynomial ℤ :=\n  (1 + Polynomial.X) ^ (N ^ 2) - (1 + Polynomial.X ^ p) * tierzRankPolynomial p N",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "(1+x)^N \\mid Z_{\\mathrm{BPS}}^{(p,N)}(x)\n\\qquad\\text{in }\\mathbb Z[x]?",
+      "id": "integer-polynomial-divisibility",
+      "lean_fragment": "((1 + Polynomial.X : Polynomial ℤ) ^ N) ∣ tierzBPSPolynomial p N",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-8b0f94d4fee0d9eadad4537ca4fc683c3b52e813",
+  "reading": {
+    "en": {
+      "contribution": "The frozen proposition expresses the full-range divisibility in the integer polynomial ring. It defines the full Fock space using all matrix units and uses the sector-rank formula of Theorem 3 for the BPS polynomial.",
+      "credit": "Miguel Tierz proposed Eq. (58) in Conjecture 1 of arXiv:2604.27164v2 and restated it in Section 6.3. Tierz proved the structural factors in Corollary 3 and the rank identities in Theorem 3.",
+      "motivation": "The four full numerical spectra in the paper exhibit N factors of 1+x. Corollary 3 accounts for two factors at even N and three at odd N. The first question in Section 6.3 asks whether the full factor persists throughout the admissible range.",
+      "statement": "For every matrix size $N\\ge 1$ and every odd integer $p$ with $5\\le p\\le 2N-1$, does the full BPS generating polynomial satisfy\n$$\n(1+x)^N \\mid Z_{\\mathrm{BPS}}^{(p,N)}(x)\n\\qquad\\text{in }\\mathbb Z[x]?\n$$",
+      "title": "Divisibility of the BPS polynomial in Tierz’s Conjecture 1"
+    },
+    "zh": {
+      "contribution": "冻结命题在整数多项式环中表达全参数范围的整除性。Lean 用全部矩阵单位生成完整福克空间，并按定理 3 的分次秩恒等式定义 BPS 生成多项式。",
+      "credit": "Miguel Tierz 在 arXiv:2604.27164v2 的猜想 1 式（58）中提出该命题，并在第 6.3 节重述。他在推论 3 证明结构性因子，在定理 3 证明秩多项式恒等式。",
+      "motivation": "论文完整计算的四组数值谱都含有 N 个 1+x 因子。推论 3 对偶数阶数给出两个因子，对奇数阶数给出三个因子。第 6.3 节首问询问完整的 N 重因子是否遍及容许范围。",
+      "statement": "对每个矩阵阶数 $N\\ge 1$ 和每个满足 $5\\le p\\le 2N-1$ 的奇数 $p$，完整 BPS 生成多项式在 $\\mathbb Z[x]$ 中是否满足\n$$\n(1+x)^N \\mid Z_{\\mathrm{BPS}}^{(p,N)}(x)?\n$$",
+      "title": "Tierz 猜想 1 中 BPS 生成多项式的整除性"
+    }
+  },
+  "repository": "lean4human/L4H-20261210-065348-1B77-TierzBPSAdditionalFactorsFullRangeDivisibility",
+  "review_scope": {
+    "boundary_cases": "Both ends of the degree range are included. For N=0,1,2 no p satisfies the hypotheses. The source treats out-of-range sectors as zero, which agrees with the finite sum and ambient exterior multiplication.",
+    "correspondence": {
+      "conclusion": "The polynomial (1+X)^N divides the full BPS generating polynomial in ℤ[X] for every admissible pair.",
+      "correspondence": "The homogeneous codomain injects into the ambient exterior algebra and preserves each rank. Summing the rank-nullity formula Eq. (13) gives the BPS polynomial used in the Lean target by Eq. (63).",
+      "definitions": "All N² matrix-unit creators generate the complex exterior algebra. The trace of their exterior-valued matrix power acts by left multiplication. Degree-sector ranks define the integral BPS polynomial through Eq. (63).",
+      "hypotheses": "The degree p is odd and satisfies 5 ≤ p ≤ 2N−1. Within this range the positive size N and the positive integer degree p are represented by natural numbers.",
+      "reviewer": "site-review-a43AXp-O9ZYdRcjx5fW07rzzNPQ2VTkM71oLwZ0BWSI",
+      "scope": "The clause adjudicates Eq. (58) over its whole parameter range. Equations (59)–(60) supply a further quotient question and Section 6.3 separately discusses a sufficient freeness condition.",
+      "source_statement": "Tierz, arXiv:2604.27164v2, Section 5 p. 24, Conjecture 1 Eq. (58), and Section 6.3 p. 29, opening paragraph."
+    },
+    "dependencies": "The source definitions are Eq. (1), Eqs. (4) and (7), and the cohomology dimension relation Eq. (13). Theorem 3 Eqs. (62)–(63) supplies the defining polynomial identity, and Eq. (64) is a separate equivalent criterion.",
+    "domains": "Natural p and N for the universal quantifiers, complex full matrix exterior algebra for the sector maps, and the integer polynomial ring for the divisibility.",
+    "nonvacuity": "The first admissible pair is (p,N)=(5,3), and for each N≥3 the choice p=5 is admissible. The even case N=4 already requires two factors beyond the universal even-size lower bound.",
+    "preparer": "site-publication-8b0f94d4fee0d9eadad4537ca4fc683c3b52e813",
+    "reviewer": "site-review-a43AXp-O9ZYdRcjx5fW07rzzNPQ2VTkM71oLwZ0BWSI",
+    "source_sha256": "83402d8b2f1d8cc5940f84838947d7bc1a0ee0f9ff92f4fe5fbe5a1d4070fa7a",
+    "target_digest": "f1185328dd3195931b2c62d853c5c123f8d0f19891ce71d7199fa5f8cdcdf99f"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Miguel Tierz"
+    ],
+    "locator": "arXiv:2604.27164v2. Section 5, p. 24, Conjecture 1, Eq. (58), and Section 6.3, p. 29, opening paragraph.",
+    "path": "README.md",
+    "prior_credit": "Miguel Tierz proves divisibility by $(1+x)^2$ for all $N\\ge 2$ and odd $p\\ge 3$, and by $(1+x)^3$ when $N$ is odd, in Corollary 3. Theorem 3 gives the rank-polynomial identity and an equivalent criterion for Eq. (58).",
+    "revision": "8b0f94d4fee0d9eadad4537ca4fc683c3b52e813",
+    "sha256": "83402d8b2f1d8cc5940f84838947d7bc1a0ee0f9ff92f4fe5fbe5a1d4070fa7a"
+  },
+  "source_digest": "83402d8b2f1d8cc5940f84838947d7bc1a0ee0f9ff92f4fe5fbe5a1d4070fa7a",
+  "sources": {
+    "README.md": {
+      "sha256": "83402d8b2f1d8cc5940f84838947d7bc1a0ee0f9ff92f4fe5fbe5a1d4070fa7a"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\nabbrev TierzModes (N : ℕ) := Matrix (Fin N) (Fin N) ℂ\nabbrev TierzFock (N : ℕ) := ExteriorAlgebra ℂ (TierzModes N)\n\n/-- The matrix of degree-one creators on the full fermionic Fock space. -/\nnoncomputable def tierzCreatorMatrix (N : ℕ) : Matrix (Fin N) (Fin N) (TierzFock N) :=\n  fun i j => ExteriorAlgebra.ι ℂ (Matrix.single i j 1)\n\n/-- The supercharge element of Eq. (1). -/\nnoncomputable def tierzSupercharge (p N : ℕ) : TierzFock N :=\n  Matrix.trace (tierzCreatorMatrix N ^ p)\n\n/-- The sector map of Eq. (4), viewed in the ambient exterior algebra.\nThe inclusion of the degree-(R + p) sector preserves the rank. -/\nnoncomputable def tierzSectorMap (p N R : ℕ) :\n    ExteriorAlgebra.exteriorPower ℂ R (TierzModes N) →ₗ[ℂ] TierzFock N where\n  toFun z := tierzSupercharge p N * (z : TierzFock N)\n  map_add' a b := mul_add _ (a : TierzFock N) (b : TierzFock N)\n  map_smul' c a := mul_smul_comm _ c (a : TierzFock N)\n\n/-- The polynomial of sector ranks from Eq. (62). -/\nnoncomputable def tierzRankPolynomial (p N : ℕ) : Polynomial ℤ :=\n  (Finset.range (N ^ 2 + 1)).sum fun R =>\n    Polynomial.monomial R\n      (Module.finrank ℂ (LinearMap.range (tierzSectorMap p N R)) : ℤ)\n\n/-- The BPS polynomial in the rank-polynomial form of Eq. (63). -/\nnoncomputable def tierzBPSPolynomial (p N : ℕ) : Polynomial ℤ :=\n  (1 + Polynomial.X) ^ (N ^ 2) - (1 + Polynomial.X ^ p) * tierzRankPolynomial p N\n\n/-- Tierz's Conjecture 1, Eq. (58). -/\ndef wishpool_target_prop : Prop :=\n  ∀ (p N : ℕ), Odd p → 5 ≤ p → p ≤ 2 * N - 1 →\n    ((1 + Polynomial.X : Polynomial ℤ) ^ N) ∣ tierzBPSPolynomial p N\n",
+    "state": "preparing",
+    "target_digest": "f1185328dd3195931b2c62d853c5c123f8d0f19891ce71d7199fa5f8cdcdf99f"
+  },
+  "target_id": "proposition"
+}

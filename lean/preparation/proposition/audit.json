@@ -1,0 +1,97 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "At N=0, natural subtraction gives a zero upper bound and contradicts 5 ≤ p. At N=1 or 2 the upper bound is below 5.",
+      "clause": "admissible-parameters",
+      "conclusion": "Every pair satisfying the implications is subject to the same divisibility claim, with no fixed matrix size or degree.",
+      "definitions": "Matrix size is a natural number in Lean. The lower bound 5 lets the positive integer supercharge degrees be represented by naturals.",
+      "dependencies": "The domain comparison uses natural arithmetic and the parity predicate Odd. The hypotheses supply positivity independently of the supercharge definition.",
+      "hypotheses": "The hypotheses are odd p, 5 ≤ p and p ≤ 2N−1. Together they force N ≥ 3, which entails the manuscript’s N ≥ 1.",
+      "nonvacuity": "The pair p=5, N=3 meets the hypotheses. The upper endpoint p=2N−1 is allowed for each N ≥ 3.",
+      "quantifiers": "The outer universal quantifier ranges independently over p and N, and the implications restrict the claim to every admissible pair.",
+      "scope_and_credit": "Tierz’s arXiv v2 Conjecture 1 Eq. (58) and the opening question of Section 6.3 specify this same range.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The degree-zero sector is the vacuum line and the top degree is N². For greater degrees the exterior powers vanish. Negative degrees are zero in the source convention.",
+      "clause": "full-exterior-sectors",
+      "conclusion": "The sector dimensions are the binomial coefficients for N² modes. These dimensions give the generating polynomial (1+x)^(N²) used by the target.",
+      "definitions": "The full complex matrix space is TierzModes and the full exterior algebra is TierzFock. The sector domain in tierzSectorMap is its homogeneous exterior power of degree R.",
+      "dependencies": "The identification uses the matrix units as a complex basis and the usual grading and dimensions of the exterior algebra, as in Section 2.1.",
+      "hypotheses": "The Fock-space definition requires the complex field and N by N matrix coordinates. It retains the trace mode of the matrix space.",
+      "nonvacuity": "At N=3 the one-particle space has dimension 9, so even the smallest admissible pair uses a genuine graded Fock space.",
+      "quantifiers": "For each matrix size N the same one-particle space determines every sector of fermion number R.",
+      "scope_and_credit": "Section 2.1 on page 4 defines the full Fock space and its grading. The trace splitting in Theorem 2 is a separate result.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The indices Fin N count exactly N independent rows and columns. The upper degree bound in Eq. (58) keeps the target in the range identified in Section 2.4.",
+      "clause": "supercharge",
+      "conclusion": "The trace represents the element in Eq. (1). Left multiplication by it gives the operator Q_p and raises degree by p.",
+      "definitions": "Matrix.single i j 1 is E_ij, ExteriorAlgebra.ι is its degree-one inclusion, and matrix power uses multiplication in TierzFock before taking the finite matrix trace.",
+      "dependencies": "Equation (1), the exterior action in Section 2.1, the odd-square identity in Section 2.3 and the formula q_p ∧ v in Appendix A.1 supply the correspondence.",
+      "hypotheses": "Each trace summand has degree p. Odd p and the characteristic-zero field make its square zero by anticommutation of odd-degree exterior elements.",
+      "nonvacuity": "The case p=5, N=3 gives a degree-five trace on nine modes and is within the source’s nonzero supercharge range.",
+      "quantifiers": "Every matrix-unit index i,j gives one creator. For each admissible p and N, a single trace element supplies the action in all degrees.",
+      "scope_and_credit": "Miguel Tierz defines this supercharge in the introduction. Its wedge-element realization is explicit in the proof of Proposition 6 in Appendix A.1.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "When R+p exceeds N², the target sector is zero and multiplication vanishes. In the source, a negative incoming degree also gives a zero map.",
+      "clause": "degree-shifting-map",
+      "conclusion": "Viewing the map in the full exterior algebra preserves the rank because the inclusion of the homogeneous codomain is injective.",
+      "definitions": "The domain is the exterior power of degree R. Multiplication by the trace element lands in the sector of degree R+p, included in TierzFock.",
+      "dependencies": "Equation (4) and its zero-sector convention give the source map. The exterior grading and the injective inclusion of a homogeneous sector justify the ambient rank.",
+      "hypotheses": "The source and trace element are homogeneous of degrees R and p. Multiplication is complex linear in its second argument with the first argument fixed.",
+      "nonvacuity": "At p=5, N=3 the degree-zero sector maps to degree 5. The range of summation therefore includes sectors where the degree shift is possible.",
+      "quantifiers": "For each fixed p and N the sector map is defined for every natural source degree R, with all R from 0 through N² used in the sum.",
+      "scope_and_credit": "Tierz’s Section 2.1 defines the graded action and Theorem 3 uses its ranks. The ambient codomain is a Lean representation of that action.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "For R<p the incoming rank is zero. For R+p>N² the outgoing rank is zero, so the shifted sum creates no coefficients above degree N².",
+      "clause": "bps-cohomology-series",
+      "conclusion": "The contribution of the incoming rank is the rank generating polynomial shifted by p degrees. Subtracting both rank sums gives the displayed Lean expression.",
+      "definitions": "The degree-R coefficient is the complex dimension of ker Q_R modulo im Q_(R−p), so Eq. (13) computes it by subtracting the two sector ranks from dim V_R.",
+      "dependencies": "The chain condition in Section 2.3, the series in Eq. (7), the dimension formula in Eq. (13) and Theorem 3 Eq. (63) connect the two presentations.",
+      "hypotheses": "The odd degree makes Q_p square to zero and hence places each incoming image in the outgoing kernel. All the sectors and maps are finite-dimensional.",
+      "nonvacuity": "The polynomial is defined on the whole degree range even when some cohomology coefficients vanish. The pair p=5, N=3 instantiates the construction.",
+      "quantifiers": "For each admissible pair, the BPS coefficient is specified for each R from zero through N² and these coefficients define one polynomial.",
+      "scope_and_credit": "The quotient description and the rank identity are due to Tierz in this paper. They give the BPS polynomial to which his divisibility conjecture applies.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The sum includes R=N². Its rank is zero for p≥5, and all omitted R>N² would have zero rank under the paper’s convention.",
+      "clause": "sector-rank-polynomial",
+      "conclusion": "Finset.range (N ^ 2 + 1) gives the summation bounds in Eq. (62) after zero terms are removed. The next definition uses precisely Eq. (63).",
+      "definitions": "Module.finrank of LinearMap.range is the complex rank, explicitly cast to an integer coefficient of the monomial of degree R.",
+      "dependencies": "This identification uses Eq. (62), the same sector maps as Eq. (4), and the dimension-summing proof of Theorem 3 Eq. (63).",
+      "hypotheses": "All ranks are finite. The normalized map mentioned in Eq. (62) has the same rank since multiplication by the nonzero scalar p over ℂ preserves its image dimension.",
+      "nonvacuity": "In the smallest admissible pair, the sum ranges from 0 to 9 and includes all potentially nonzero ranks and the zero boundary sectors.",
+      "quantifiers": "For each p and N the rank polynomial sums over exactly R=0,…,N² and the BPS identity uses the same p and N.",
+      "scope_and_credit": "The rank formula and its equivalent divisibility criterion in Eq. (64) are published results of Tierz. The equivalent full-range divisibility still needs a proof.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The case N=3 is covered by the three structural factors of Corollary 3. The claim also quantifies over even sizes and all larger admissible sizes.",
+      "clause": "integer-polynomial-divisibility",
+      "conclusion": "The Lean divisibility sign asserts existence of an integer polynomial G with BPS=(1+X)^N times G. This is the positive direction asked in Eq. (58).",
+      "definitions": "The divisor is the Nth power of 1+X and the dividend is the full BPS polynomial over the ring Polynomial ℤ.",
+      "dependencies": "The conclusion uses Eq. (58) directly. Theorem 3 Eq. (64) gives an equivalent criterion on ranks and Corollary 3 proves the stated lower multiplicities.",
+      "hypotheses": "The quantified parameters meet all of Eq. (58)’s restrictions. The rank-polynomial presentation defines the integral dividend without extra assumptions.",
+      "nonvacuity": "The admissible pair p=5, N=4 requires four factors, two beyond the guarantee for even sizes in Corollary 3. The requested factor count genuinely exceeds the universal bound.",
+      "quantifiers": "For every admissible matrix size and odd degree, the resulting polynomial is required to have the stated factor, with a quotient for each pair.",
+      "scope_and_credit": "Miguel Tierz proposed this claim in Eq. (58). The quotient conditions in Eqs. (59)–(60) and diagonal module freeness in Section 6.3 are distinct questions.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "3fc7e7b19f03b6a20f907d6c5380361af4c19ddcf12c8359d2d981be3a4860a5",
+  "repository": "lean4human/L4H-20261210-065348-1B77-TierzBPSAdditionalFactorsFullRangeDivisibility",
+  "reviewer_operation": "site-review-a43AXp-O9ZYdRcjx5fW07rzzNPQ2VTkM71oLwZ0BWSI",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The frozen original statement and the opening question of Section 6.3 both single out the full-range assertion in Eq. (58). The seven anchors cover every parameter condition, the full matrix and exterior spaces, the trace action, the homogeneous maps, the cohomological generating function, its rank-polynomial presentation, and the integer polynomial divisibility. Equations (59)–(60) concern the additional quotient properties, and Section 6.3 treats diagonal freeness as a sufficient explanation. Corollary 3 and Theorem 3 are used with their stated scope.",
+  "source_digest": "83402d8b2f1d8cc5940f84838947d7bc1a0ee0f9ff92f4fe5fbe5a1d4070fa7a",
+  "target_id": "proposition"
+}

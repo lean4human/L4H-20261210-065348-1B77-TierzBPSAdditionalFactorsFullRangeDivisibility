@@ -24,6 +24,30 @@
           "value": "此题判定数值谱中出现的额外 $1+x$ 因子是否在所有容许参数 $(p,N)$ 下都存在。由定理 3，这等价于各次数作用映射的秩生成多项式能否被 $(1+x)^{N-1}$ 整除。"
         }
       },
+      "review": {
+        "boundary_cases": "Both ends of the degree range are included. For N=0,1,2 no p satisfies the hypotheses. The source treats out-of-range sectors as zero, which agrees with the finite sum and ambient exterior multiplication.",
+        "correspondence": {
+          "conclusion": "The polynomial (1+X)^N divides the full BPS generating polynomial in ℤ[X] for every admissible pair.",
+          "correspondence": "The homogeneous codomain injects into the ambient exterior algebra and preserves each rank. Summing the rank-nullity formula Eq. (13) gives the BPS polynomial used in the Lean target by Eq. (63).",
+          "definitions": "All N² matrix-unit creators generate the complex exterior algebra. The trace of their exterior-valued matrix power acts by left multiplication. Degree-sector ranks define the integral BPS polynomial through Eq. (63).",
+          "hypotheses": "The degree p is odd and satisfies 5 ≤ p ≤ 2N−1. Within this range the positive size N and the positive integer degree p are represented by natural numbers.",
+          "reviewer": "site-review-a43AXp-O9ZYdRcjx5fW07rzzNPQ2VTkM71oLwZ0BWSI",
+          "scope": "The clause adjudicates Eq. (58) over its whole parameter range. Equations (59)–(60) supply a further quotient question and Section 6.3 separately discusses a sufficient freeness condition.",
+          "source_statement": "Tierz, arXiv:2604.27164v2, Section 5 p. 24, Conjecture 1 Eq. (58), and Section 6.3 p. 29, opening paragraph."
+        },
+        "dependencies": "The source definitions are Eq. (1), Eqs. (4) and (7), and the cohomology dimension relation Eq. (13). Theorem 3 Eqs. (62)–(63) supplies the defining polynomial identity, and Eq. (64) is a separate equivalent criterion.",
+        "domains": "Natural p and N for the universal quantifiers, complex full matrix exterior algebra for the sector maps, and the integer polynomial ring for the divisibility.",
+        "evidence": {
+          "audit_sha256": "06f2587ee83568d6b5e3e1d6128c12d73ee0c3ffbcb1a03a7fa7178570103590",
+          "owner_pull_request": 1,
+          "proposal_sha256": "3fc7e7b19f03b6a20f907d6c5380361af4c19ddcf12c8359d2d981be3a4860a5"
+        },
+        "nonvacuity": "The first admissible pair is (p,N)=(5,3), and for each N≥3 the choice p=5 is admissible. The even case N=4 already requires two factors beyond the universal even-size lower bound.",
+        "preparer": "site-publication-8b0f94d4fee0d9eadad4537ca4fc683c3b52e813",
+        "reviewer": "site-review-a43AXp-O9ZYdRcjx5fW07rzzNPQ2VTkM71oLwZ0BWSI",
+        "source_sha256": "83402d8b2f1d8cc5940f84838947d7bc1a0ee0f9ff92f4fe5fbe5a1d4070fa7a",
+        "target_digest": "f1185328dd3195931b2c62d853c5c123f8d0f19891ce71d7199fa5f8cdcdf99f"
+      },
       "source": {
         "authors": [
           "Miguel Tierz"
@@ -34,7 +58,7 @@
         "revision": "8b0f94d4fee0d9eadad4537ca4fc683c3b52e813",
         "sha256": "83402d8b2f1d8cc5940f84838947d7bc1a0ee0f9ff92f4fe5fbe5a1d4070fa7a"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "f1185328dd3195931b2c62d853c5c123f8d0f19891ce71d7199fa5f8cdcdf99f"
     }
   }
