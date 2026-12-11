@@ -1,0 +1,85 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "Natural subtraction at N = 0 gives an upper bound of zero, which is inconsistent with 5 ≤ p. The upper bounds at N = 1 and N = 2 likewise exclude all p.",
+      "clause": "admissible-parameters",
+      "conclusion": "The arrows require the divisibility conclusion for every pair meeting all the hypotheses. They introduce no existential selection of the matrix size or the odd exponent.",
+      "definitions": "N is the matrix size and p is the degree of the trace supercharge. They are integer-valued in the paper and represented by naturals on the admissible range.",
+      "dependencies": "Only natural-number arithmetic and oddness are used to express admissibility. The restrictions carry over from the original range of exponents without any matrix rank condition.",
+      "hypotheses": "Lean expresses oddness and the two bounds with Odd p, 5 ≤ p and p ≤ 2 * N - 1. The verbal N ≥ 1 follows from the bounds and is redundant.",
+      "nonvacuity": "The first admissible pair has N = 3 and p = 5. At N = 4 both p = 5 and the inclusive upper endpoint p = 7 are included.",
+      "quantifiers": "The question universally quantifies over matrix sizes and odd exponents. The Lean binder quantifies over both natural numbers, so interchanging their order changes no dependency.",
+      "scope_and_credit": "Miguel Tierz gives the same inclusive range in §5, Eq. (58), and in the first question of §6.3. The exact cubic result in Remark 3 is outside this range.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Degree zero consists of the scalars and degree N² is the top sector. The positive degree sectors above N² vanish because the one-particle space has dimension N².",
+      "clause": "full-fock-and-creators",
+      "conclusion": "The algebra and creator matrix supply the full complex Fock model. The separately defined sector map uses its degree-R subspace and acts by the creator trace.",
+      "definitions": "TierzModes is the full complex matrix space and TierzFock is its exterior algebra. Matrix.single i j 1 is the basis matrix E_ij and ExteriorAlgebra.ι embeds it in degree one.",
+      "dependencies": "The model uses the Mathlib complex matrix space, exterior algebra and canonical degree-one inclusion. An inner product or a choice of Hamiltonian is unnecessary for these rank definitions.",
+      "hypotheses": "The model retains all creation modes and treats SU(N) as a global symmetry. Taking a traceless subspace or imposing an invariant-state restriction would change the coefficients.",
+      "nonvacuity": "At the first admissible size N = 3 there are nine matrix units. Their exterior algebra has nonzero degree-zero and top-degree sectors, so the carrier is substantive.",
+      "quantifiers": "For every admissible N the one-particle space has one independent basis vector for each ordered pair of matrix indices. The R-sector uses the entire resulting exterior power.",
+      "scope_and_credit": "The carrier and creator identification come from Tierz’s introduction and §2.1. The trace/traceless decomposition in the source does not restrict the conjecture to the traceless summand.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The source admits the upper endpoint 2N−1. If a product repeats a creator its exterior product vanishes automatically, and multiplication past the top exterior degree is zero.",
+      "clause": "trace-supercharge",
+      "conclusion": "The trace gives the degree-p element that raises the fermion number by p under left exterior multiplication. It is neither a scalar trace of a matrix power over ℂ nor a Hamiltonian.",
+      "definitions": "The matrix power is taken in matrices valued in the exterior algebra. Its trace sums ordered cyclic products of the embedded matrix units, with exterior multiplication in each summand.",
+      "dependencies": "Matrix.trace and matrix exponentiation operate over the Mathlib exterior algebra in the frozen term. The graded product provides the degree shift and at odd p gives the differential.",
+      "hypotheses": "The final proposition uses the construction only at odd p in the stated range. An exterior element homogeneous of odd degree over ℂ has square zero, as the source uses.",
+      "nonvacuity": "At p = 5 and N = 3 the paper reports a nonzero differential and computes the full polynomial. For example, §5 Eq. (65) reports the nonzero sector-rank polynomial.",
+      "quantifiers": "The supercharge is defined for each p and N before choosing a sector. Each degree restriction for that pair is induced by this same element of the exterior algebra.",
+      "scope_and_credit": "This is Tierz’s Eq. (1) in the full Fock model. Appendix A.1 writes the trace as a sum of cyclic products and explicitly identifies its action with left wedging.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "For R < p, the incoming source is zero by the paper’s convention. For R+p > N² the outgoing image is zero by homogeneity in the full exterior algebra.",
+      "clause": "sector-map-and-cohomology",
+      "conclusion": "The executable target uses the ranks of these maps to represent the BPS multiplicities via the paper’s identity. No separate Lean claim about zero-energy eigenspaces is required.",
+      "definitions": "ExteriorAlgebra.exteriorPower gives the degree-R submodule and the codomain in Lean is the ambient exterior algebra. The degree-(R+p) image includes injectively, preserving its complex rank.",
+      "dependencies": "The linear map is over ℂ and is left multiplication on the submodule. The repair exposes scalar multiplication in the ambient algebra and rewrites by mul_smul_comm; it preserves the underlying map.",
+      "hypotheses": "Odd p gives Q_p² = 0, so the incoming image lies in the outgoing kernel. The quotient in the manuscript is therefore defined, and Eq. (13) expresses its dimension using ranks.",
+      "nonvacuity": "For every admissible pair the sector R = 0 is the scalar sector. Its map sends the unit to the supercharge, so the definition counts that rank without excluding the endpoint.",
+      "quantifiers": "For fixed p and N the map is defined on each degree R. The two maps relevant to cohomology in degree R have source degrees R and R−p, in that order.",
+      "scope_and_credit": "Tierz defines this differential in Eq. (4) and the cohomological dimension in Eq. (13). The formal target uses the rank expression and retains the full Fock model.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Ranks vanish when R+p>N², so the shifted rank sum adds no coefficients above N². The paper’s sum over R≥0 in Eq. (62) therefore agrees with the finite Lean range.",
+      "clause": "integer-rank-and-bps-polynomials",
+      "conclusion": "Equation (13) gives the outgoing and incoming rank contributions. The binomial dimensions of the full Fock space and the shift of the incoming term by p give exactly Eq. (63).",
+      "definitions": "The coefficient of x^R in the rank polynomial is the complex dimension of the linear image, cast into ℤ. The second definition subtracts (1+x^p) times that rank polynomial from (1+x)^(N²).",
+      "dependencies": "Mathlib supplies finrank, the linear range, integer polynomials and monomials. The mathematical bridge from cohomology counts to the Lean polynomial is Tierz’s Theorem 3, Eq. (63).",
+      "hypotheses": "The rank identity applies to the exterior complex with odd p. The paper allows either its trace differential or the nonzero scalar normalization for rank, and the Lean definition uses the unscaled trace.",
+      "nonvacuity": "Both sums include degree zero and use actual complex ranks. The construction yields defined polynomials for the smallest admissible pair (5,3), an example discussed in the paper.",
+      "quantifiers": "For each admissible p and N the two polynomials use the sectors R = 0 through N². The finite sum includes both endpoints, as does the paper’s BPS series.",
+      "scope_and_credit": "Tierz proves Eqs. (62)–(64). Equation (64) gives an equivalent rank criterion but does not establish the conjectured multiplicity of the linear factor in general.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At N = 3 Corollary 3 yields all three factors for the first admissible pair. For even N the corollary guarantees two, and at larger odd N its three factors leave a gap.",
+      "clause": "full-range-divisibility",
+      "conclusion": "The positive proposition states that (1+x)^N divides Z_BPS in ℤ[x]. The written question mark is prose punctuation, and the Lean relation has the factor on its left.",
+      "definitions": "The indeterminate is Polynomial.X in Polynomial ℤ. The right-hand side is tierzBPSPolynomial, the integer polynomial for the full graded BPS dimensions, not the rank polynomial alone.",
+      "dependencies": "The rank form in Eq. (63) identifies the right-hand side, and Eq. (64) describes what one would need to show about rank divisibility. Neither is an assumption of the positive proposition.",
+      "hypotheses": "Oddness and the inclusive bounds are the only effective assumptions. The statement does not assume module freeness, a normalized quotient with nonnegative coefficients, or a common positive power of p.",
+      "nonvacuity": "There is at least one admissible pair, and the paper reports evidence at N = 4 and N = 5 beyond the three-factor base case. Finite examples do not settle the universal quantifier.",
+      "quantifiers": "The consequent of wishpool_target_prop is required for every pair of natural parameters satisfying the same restrictions as the first open question of §6.3.",
+      "scope_and_credit": "Tierz explicitly isolates Eq. (58) as the first question of §6.3. Eqs. (59)–(60) and the separate diagonal freeness explanation on p. 30 have different proof obligations.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "3339ff461ea3d6b25d8ec0e98faffdbfb8c1c025e10bdf742f012c536cc99b02",
+  "repository": "lean4human/L4H-20261210-065348-1B77-TierzBPSAdditionalFactorsFullRangeDivisibility",
+  "reviewer_operation": "site-review-AjYaOIclyeM3abdXsPtKFIauSZnOiyEiE9GLfhtsZnA",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The fixed original question is Tierz v2 §5 Eq. (58) and the independently phrased first question in §6.3. The audited clauses account for the universal range, full complex exterior model, left sector differential, cohomology and rank identities, and the direction of divisibility in ℤ[x]. The later quotient conditions and proposed traceless module freeness are separate obligations in the paper.",
+  "source_digest": "d97f79481594c91b979acbd7ea27a29ba806649ee742b0aec04006158e2c8c9e",
+  "target_id": "proposition"
+}

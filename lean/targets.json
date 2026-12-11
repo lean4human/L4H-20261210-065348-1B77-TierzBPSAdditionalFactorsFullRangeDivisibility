@@ -24,6 +24,30 @@
           "value": "此题判定数值谱中出现的额外 $1+x$ 因子是否在所有容许参数 $(p,N)$ 下都存在。由定理 3，这等价于各次数作用映射的秩生成多项式能否被 $(1+x)^{N-1}$ 整除。"
         }
       },
+      "review": {
+        "boundary_cases": "The bounds exclude N=0,1,2 even with natural subtraction at zero. The upper endpoint p=2N−1 and both sector endpoints 0 and N² are included. An out-of-range source or target gives zero rank.",
+        "correspondence": {
+          "conclusion": "For every admissible pair the exact positive claim is that (1+x)^N divides the full BPS polynomial in ℤ[x]. The paper’s rank criterion in Eq. (64) is equivalent at k=N.",
+          "correspondence": "Theorem 3 identifies the cohomology-counting polynomial with the expression used in Lean. Including each target sector into the ambient exterior algebra preserves rank, and ranks beyond the top degree vanish.",
+          "definitions": "The full matrix space over the complex numbers gives the exterior-algebra Fock space. The trace of the creator matrix power acts by left multiplication, and sector ranks determine the integer BPS polynomial.",
+          "hypotheses": "Each matrix size and odd exponent is universally quantified. The exponent lies between 5 and 2N−1 inclusive, which forces N≥3 and makes the explicit N≥1 condition redundant.",
+          "reviewer": "site-review-AjYaOIclyeM3abdXsPtKFIauSZnOiyEiE9GLfhtsZnA",
+          "scope": "This is the divisibility component of Conjecture 1. Section 6.3 isolates it independently of the positive common power and coefficient conditions, freeness, charge formulas and asymptotic questions.",
+          "source_statement": "Miguel Tierz, arXiv:2604.27164v2 dated 25 August 2026. The target is Section 5, p. 24, Conjecture 1 Eq. (58), independently posed as the first question of Section 6.3, p. 29."
+        },
+        "dependencies": "The Lean input imports Mathlib. The source comparison uses Eqs. (1), (4), (7), (13), (58) and (62)–(63). Corollary 3 and Eq. (64) specify partial results and an equivalent criterion respectively.",
+        "domains": "The parameters are natural numbers. Sites in the creator matrix are indexed by Fin N, sector ranks are over ℂ, and divisibility uses integer polynomials.",
+        "evidence": {
+          "audit_sha256": "163002621db5bdfdee91e1becc4abfc5b23c3d0730a367357030e40f71603105",
+          "owner_pull_request": 2,
+          "proposal_sha256": "3339ff461ea3d6b25d8ec0e98faffdbfb8c1c025e10bdf742f012c536cc99b02"
+        },
+        "nonvacuity": "The bounds admit (p,N)=(5,3), and also (5,4) and (7,4). The published numerical spectra illustrate these pairs and the full-range claim remains a universal proposition.",
+        "preparer": "site-publication-aa1a0b5a2a52d0643962c479e6f9fa3c29e16f46",
+        "reviewer": "site-review-AjYaOIclyeM3abdXsPtKFIauSZnOiyEiE9GLfhtsZnA",
+        "source_sha256": "d97f79481594c91b979acbd7ea27a29ba806649ee742b0aec04006158e2c8c9e",
+        "target_digest": "b7aa8488c8f2648db6a34a60633f78340e0b0b8f857a9ca065722b909aee4b9c"
+      },
       "source": {
         "authors": [
           "Miguel Tierz"
@@ -34,7 +58,7 @@
         "revision": "aa1a0b5a2a52d0643962c479e6f9fa3c29e16f46",
         "sha256": "d97f79481594c91b979acbd7ea27a29ba806649ee742b0aec04006158e2c8c9e"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "b7aa8488c8f2648db6a34a60633f78340e0b0b8f857a9ca065722b909aee4b9c"
     }
   }
